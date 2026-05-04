@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace G_NET_12_EF02.Models
 {
-    internal class Attendee
+    public class Attendee
     {
         [Key]
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
@@ -21,5 +21,9 @@ namespace G_NET_12_EF02.Models
         [MaxLength(100)]
 
         public string Email { get; set; }
+        [InverseProperty(nameof(Badge.Attendee))]
+        public Badge? Badge { get; set; }
+        public Address Address { get; set; }  
+         public ICollection<Registration>? Regions { get; set; }
     }
 }
