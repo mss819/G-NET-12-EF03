@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace G_NET_12_EF02.Models
 {
-    internal class Event
+    public class Event
     {
         public int id { get; set; }
         public string Title { get; set; }
@@ -14,6 +14,9 @@ namespace G_NET_12_EF02.Models
         public string StartDate { get; set; }
         public string EndDate { get; set; }
         public string MaxAttendees { get; set; }
+        public Organizer Organizer { get; set; }
+        public int OrganizerId { get; set; }
+        public ICollection<Registration> RegiosEvent { get; set; }
 
     }
 }
